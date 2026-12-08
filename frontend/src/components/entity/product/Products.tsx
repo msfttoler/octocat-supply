@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useQuery } from 'react-query';
 import { api } from '../../../api/config';
 import { useTheme } from '../../../context/ThemeContext';
+import ProductRating from './ProductRating';
 
 interface Product {
   productId: number;
@@ -56,6 +57,7 @@ export default function Products() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showModal, setShowModal] = useState(false);
+  const [ratings, setRatings] = useState<Record<number, number>>({});
   const { data: products, isLoading, error } = useQuery('products', fetchProducts);
   const { darkMode } = useTheme();
 
@@ -192,7 +194,9 @@ export default function Products() {
                   key={product.productId}
                   className={`${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(118,184,82,0.3)] flex flex-col`}
                 >
-                  <div
+                  <button
+                    type="button"
+                    aria-label={`View details for ${product.name}`}
                     className={`relative h-56 ${darkMode ? 'bg-gradient-to-t from-gray-700 to-gray-800' : 'bg-gradient-to-t from-gray-100 to-white'} transition-colors duration-300 cursor-pointer`}
                     onClick={() => handleProductClick(product)}
                   >
@@ -202,11 +206,11 @@ export default function Products() {
                       className="w-full h-full object-contain p-2"
                     />
                     {hasDiscount && (
-                      <div className="absolute top-8 left-0 bg-primary text-white px-3 py-1 -rotate-90 transform -translate-x-5 shadow-md">
+                      <span className="absolute top-8 left-0 bg-primary text-white px-3 py-1 -rotate-90 transform -translate-x-5 shadow-md">
                         {Math.round(product.discount! * 100)}% OFF
-                      </div>
+                      </span>
                     )}
-                  </div>
+                  </button>
 
                   <div className="p-4 flex flex-col flex-grow">
                   <h3
@@ -299,6 +303,8 @@ export default function Products() {
           >
             <div className="flex justify-end">
               <button
+                type="button"
+                aria-label="Close product details"
                 onClick={() => setShowModal(false)}
                 className={`${darkMode ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-black'} transition-colors duration-300`}
               >
@@ -331,6 +337,13 @@ export default function Products() {
             >
               {selectedProduct.description}
             </p>
+            <ProductRating
+              value={ratings[selectedProduct.productId] ?? 0}
+              onChange={(rating) => setRatings((previous) => ({
+                ...previous,
+                [selectedProduct.productId]: rating,
+              }))}
+            />
           </div>
         </div>
       )}

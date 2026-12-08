@@ -40,6 +40,11 @@ erDiagram
 
 - **Frontend**: React 18+, TypeScript, Tailwind CSS, Vite
 
+  Product details (open a product image in the catalog) include a 1–5 star review
+  selector with red selected stars. Ratings are kept separately for each product
+  while browsing the catalog; leaving the catalog or refreshing clears them.
+  These demo selections are not submitted to the API or saved permanently.
+
 - **Backend**: Express.js, TypeScript, SQLite, OpenAPI/Swagger
 
 - **Data**: SQLite (file db at `api/data/app.db`; in-memory for tests)
